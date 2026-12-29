@@ -315,11 +315,18 @@ h1{font-size:clamp(40px,5.9vw,74px);line-height:1.1}
 #contact .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:end}
 #contact h2{font-size:clamp(38px,6vw,68px)}#contact p{font-size:19px;margin-bottom:22px}
 footer{background:var(--deep);color:#fff;padding:22px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}footer a{padding:8px 0}
+.reach{display:flex;flex-wrap:wrap;gap:12px}.btn.line{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}#contact .hint{font-size:16px;margin:16px 0 0;min-height:3.2em}
 @media(max-width:760px){#contact{padding:68px 0 84px}#contact .w{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="contact"><div class="w"><h2>Want your product to be the answer?</h2>
-<div><p>I'm based in Iloilo, Philippines and work remotely. Tell me what you make and who should be finding it.</p><a class="btn" href="mailto:saromineszeraly@gmail.com">saromineszeraly@gmail.com</a></div></div></section>
+<div><p>I'm based in Iloilo, Philippines and work remotely. Tell me what you make and who should be finding it.</p><div class="reach"><a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1l7paBO-XYLRqBJRc7kiEsK-1p3Vqm2iFlDZrQHns4uvtGbl_p-EX9OnbLuryMeoz6y4vv-CMJ" target="_blank" rel="noopener">Book a 30-minute call</a><a class="btn line" id="mail" href="mailto:saromineszeraly@gmail.com" title="Click to copy">saromineszeraly@gmail.com</a></div><p class="hint" id="mailnote" role="status">Click my email to copy it. Calls are Monday to Saturday, 4pm to 10pm Philippine time.</p></div></div></section>
 </main>
 <footer class="dark"><div class="w"><span>Zeraly Saromines, 2026</span><a href="https://github.com/saromineszeraly">GitHub</a></div></footer>
+<script>
+(function(){var a=document.getElementById('mail'),n=document.getElementById('mailnote'),e='saromineszeraly@gmail.com',h=n.textContent,t;
+function done(ok){clearTimeout(t);a.textContent=ok?'Email copied!':e;n.textContent=ok?'Copied '+e+'. Paste it into your email app.':'Could not copy. My email is '+e;t=setTimeout(function(){a.textContent=e;n.textContent=h},3000)}
+function old(){var x=document.createElement('textarea'),ok=false;x.value=e;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{ok=document.execCommand('copy')}catch(_){}x.remove();a.focus();done(ok)}
+a.addEventListener('click',function(v){v.preventDefault();a.style.minWidth=a.offsetWidth+'px';a.style.justifyContent='center';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(e).then(function(){done(true)},old);else old()})})();
+</script>
 </body>
 </html>
